@@ -1,0 +1,37 @@
+# Builds Vellum from the private mfriesl/vellum repo and publishes it here as a GitHub Release.
+# The app checks this repo's latest release for updates.
+# Needs one secret on this repo: VELLUM_SOURCE_TOKEN, a fine-grained token with read-only
+# "Contents" access to mfriesl/vellum (used only to check out the source).
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit of mfriesl/vellum to build
+        default: main
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mfriesl/vellum
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.VELLUM_SOURCE_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run release
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
