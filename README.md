@@ -1,6 +1,6 @@
-# Vellum releases
+# Truescale releases (formerly Vellum)
 
-Download the latest version of Vellum from [Releases](../../releases/latest).
+Download the latest version of Truescale from [Releases](../../releases/latest).
 
-- **Windows:** `Vellum-<version>-windows-setup.exe`. Updates install themselves after that.
-- **Mac (Apple Silicon):** `Vellum-<version>-mac-arm64.zip`. **Mac (Intel):** `Vellum-<version>-mac-x64.zip`.
+- **Windows:** `Truescale-<version>-windows-setup.exe`. Updates install themselves after that.
+- **Mac (Apple Silicon):** `Truescale-<version>-mac-arm64.zip`. **Mac (Intel):** `Truescale-<version>-mac-x64.zip`.
